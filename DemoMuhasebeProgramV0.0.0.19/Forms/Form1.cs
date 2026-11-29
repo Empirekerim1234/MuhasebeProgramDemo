@@ -12,7 +12,7 @@ namespace DemoMuhasebeProgram
         enum SekmeTur
         {
             Bos, PersonelIslemleri, CariKartlari, HammaddeKartlari, FaturaIsleme, Faturalar, SatisKartlari, ReceteTanimla, ReceteListele, GiderKartiTanimla,
-            GiderIsleme, PersonelGiderIsleme,GelirKartlariTanimla
+            GiderIsleme, PersonelGiderIsleme, GelirKartlariTanimla, GelirIsleme,SatisIsleme
         }
         private TabPage? yeniSekme;
         public PersonelListe personelListe = new PersonelListe();
@@ -30,6 +30,8 @@ namespace DemoMuhasebeProgram
         public PersonelGiderListesi personelGiderListesi = new PersonelGiderListesi();
         public GelirKartiKatagoriListesi gkKartlariListe = new GelirKartiKatagoriListesi();
         public GelirKartleriLiset gelKartlariListe = new GelirKartleriLiset();
+        public GelirListesi gelirListesi = new GelirListesi();
+        public SatisListe satisListe = new SatisListe();
         //------------------------------------------------------------------------------------------------------------------------------------------------------------
         public Form1(Kullanici girisYapanKullanici, KullanıcıGiris girisForm)
         {
@@ -61,7 +63,9 @@ namespace DemoMuhasebeProgram
                 case SekmeTur.GiderKartiTanimla: GiderKartlariTanimla gKartiT = new GiderKartlariTanimla(giderKatagoriListe, giderKartListe); uC = gKartiT; break;
                 case SekmeTur.GiderIsleme: GiderIsleme giderIsleme = new GiderIsleme(giderKartListe, giderListesi); uC = giderIsleme; break;
                 case SekmeTur.PersonelGiderIsleme: PersonelGiderIsleme pGiderI = new PersonelGiderIsleme(personelListe, personelGiderListesi); uC = pGiderI; break;
-                case SekmeTur.GelirKartlariTanimla: GelirKartlariTanimla gelirKartlariTanimla = new GelirKartlariTanimla(gelKartlariListe); uC = gelirKartlariTanimla;break; 
+                case SekmeTur.GelirKartlariTanimla: GelirKartlariTanimla gelitKtanimla = new GelirKartlariTanimla(gelKartlariListe, gkKartlariListe); uC = gelitKtanimla; break;
+                case SekmeTur.GelirIsleme: GelirIsleme gelirIsleme = new GelirIsleme(gelKartlariListe, gkKartlariListe, gelirListesi); uC = gelirIsleme; break;
+                case SekmeTur.SatisIsleme: SatisIsleme satisIsleme = new SatisIsleme(satisListe,satisUrunListe); uC = satisIsleme;break;
             }
             return uC;
         }
@@ -103,7 +107,9 @@ namespace DemoMuhasebeProgram
                 else if (eskiSekme.Controls[0] is GiderKartlariTanimla) { sekmeTur = SekmeTur.GiderKartiTanimla; button = btnGiderKartlari; }
                 else if (eskiSekme.Controls[0] is GiderIsleme) { sekmeTur = SekmeTur.GiderIsleme; button = btnGiderIsleme; }
                 else if (eskiSekme.Controls[0] is PersonelGiderIsleme) { sekmeTur = SekmeTur.PersonelGiderIsleme; button = btnPersonelGiderIsleme; }
-                else if (eskiSekme.Controls[0] is GelirKartlari) { sekmeTur = SekmeTur.GelirKartlariTanimla;button = btnGelirKartleriTanimla; }
+                else if (eskiSekme.Controls[0] is GelirKartlari) { sekmeTur = SekmeTur.GelirKartlariTanimla; button = btnGelirKartleriTanimla; }
+                else if (eskiSekme.Controls[0] is GelirIsleme) { sekmeTur = SekmeTur.GelirIsleme; button = btnGelirIsleme; }
+                else if (eskiSekme.Controls[0] is SatisIsleme) { sekmeTur = SekmeTur.SatisIsleme;button = btnSatisIsle; }
                 tabControl1.SelectedTab.Dispose();
                 SekmeAc(button, sekmeTur);
             }
@@ -130,5 +136,7 @@ namespace DemoMuhasebeProgram
         private void btnGiderIsleme_Click(object sender, EventArgs e) { SekmeAc(btnGiderIsleme, SekmeTur.GiderIsleme); }
         private void btnPersonelGiderIsleme_Click(object sender, EventArgs e) { SekmeAc(btnPersonelGiderIsleme, SekmeTur.PersonelGiderIsleme); }
         private void btnGelirKartleriTanimla_Click(object sender, EventArgs e) { SekmeAc(btnGelirKartleriTanimla, SekmeTur.GelirKartlariTanimla); }
+        private void btnGelirIsleme_Click(object sender, EventArgs e) { SekmeAc(btnGelirIsleme, SekmeTur.GelirIsleme); }
+        private void btnSatisIsle_Click(object sender, EventArgs e) { SekmeAc(btnSatisIsle,SekmeTur.SatisIsleme); }
     }
 }

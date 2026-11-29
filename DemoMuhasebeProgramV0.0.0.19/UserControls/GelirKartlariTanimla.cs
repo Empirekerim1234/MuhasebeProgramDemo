@@ -1,5 +1,7 @@
-﻿using DemoMuhasebeProgram.Classes;
+﻿using ClosedXML.Excel;
+using DemoMuhasebeProgram.Classes;
 using DemoMuhasebeProgram.YardımcıClass;
+using DocumentFormat.OpenXml.Drawing.Charts;
 using DocumentFormat.OpenXml.Office2013.Excel;
 using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -72,7 +74,7 @@ namespace DemoMuhasebeProgram.UserControls
                     txtName.Enabled = true;
                     btnOk.Enabled = true;
                     btnOk.Text = "Güncelle";
-                    var kart = gKartiListe.liste.Find(kart=> kart.id.ToString() == cmbSelect.Text);
+                    var kart = gKartiListe.liste.Find(kart => kart.id.ToString() == cmbSelect.Text);
                     if (kart != null)
                     {
                         cmbTur.Text = kart.katagori;
@@ -81,7 +83,7 @@ namespace DemoMuhasebeProgram.UserControls
                     break;
             }
         }
-        public GelirKartlariTanimla(GelirKartleriLiset glKart,GelirKartiKatagoriListesi gkKatagoriListe)
+        public GelirKartlariTanimla(GelirKartleriLiset glKart, GelirKartiKatagoriListesi gkKatagoriListe)
         {
             InitializeComponent();
             kListe = gkKatagoriListe;
@@ -101,7 +103,7 @@ namespace DemoMuhasebeProgram.UserControls
             this.Enabled = false;
             Form form = formOlusturucu.YeniFormAc("Katagori Tanımal", 318, 247, false, FormWindowState.Normal, FormStartPosition.CenterScreen);
             form.Show();
-            Panel mainPanel = formOlusturucu.PanelOlustur(form,"mainPanel", DockStyle.Fill,false);
+            Panel mainPanel = formOlusturucu.PanelOlustur(form, "mainPanel", DockStyle.Fill, false);
             form.Controls.Add(mainPanel);
 
             //Panel altPanel = formOlusturucu.PanelOlustur(mainPanel,0,80,"altPanel", DockStyle.Bottom);
@@ -131,7 +133,7 @@ namespace DemoMuhasebeProgram.UserControls
             //lbKatagori.Location = new Point(stdTxtLbX, 20);
             //stdTxtLbX += lbKatagori.Size.Width;
             //txtKatagori.Location = new Point(stdTxtLbX, 20);
-            int kullandigimAlanX = formOlusturucu.ButonlarlaKullandigimGenislik(btnKaydet,btnIptal , 6);
+            int kullandigimAlanX = formOlusturucu.ButonlarlaKullandigimGenislik(btnKaydet, btnIptal, 6);
             int locationX = mainPanel.ClientSize.Width;
             int locationY = mainPanel.ClientSize.Height;
             locationY -= (txtKatagori.Size.Height + btnKaydet.Size.Height);
@@ -176,7 +178,7 @@ namespace DemoMuhasebeProgram.UserControls
         }
         private void cmbSelect_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(cmbSelect.SelectedIndex != -1)
+            if (cmbSelect.SelectedIndex != -1)
                 ModAyar(Mod.secimVar);
         }
         private void btnOk_Click(object sender, EventArgs e)
@@ -187,7 +189,7 @@ namespace DemoMuhasebeProgram.UserControls
                 yKart.name = txtName.Text;
                 yKart.katagori = cmbTur.Text;
                 gKartiListe.ListeyeEkle(yKart);
-                dataGridView1.Rows.Add(yKart.id,yKart.name,yKart.katagori);
+                dataGridView1.Rows.Add(yKart.id, yKart.name, yKart.katagori);
                 cmbSelect.Items.Add(yKart.id);
             }
             else if (btnOk.Text == "Güncelle")
@@ -200,7 +202,7 @@ namespace DemoMuhasebeProgram.UserControls
                     for (int i = 0; i < dataGridView1.Rows.Count; i++)
                     {
                         if (dataGridView1.Rows[i].Cells[0].Value.ToString() == kart.id.ToString())
-                            dataGridView1.Rows[i].SetValues(kart.id,kart.name,kart.katagori);
+                            dataGridView1.Rows[i].SetValues(kart.id, kart.name, kart.katagori);
                     }
                 }
                 else
@@ -214,6 +216,72 @@ namespace DemoMuhasebeProgram.UserControls
         private void btnEdit_Click(object sender, EventArgs e)
         {
             ModAyar(Mod.secimYok);
+        }
+        public bool ExvelleVeriAktar()
+        {
+            string stdBas = "GelirKartlari";
+            string stdSon = ".xlsx";
+            SaveFileDialog dosyaKaydet = new SaveFileDialog();
+            string FileName = stdBas + stdSon;
+            dosyaKaydet.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
+            dosyaKaydet.FileName = FileName;
+            if (dosyaKaydet.ShowDialog() != DialogResult.OK) return false;
+            using (XLWorkbook excelDosyasi = new XLWorkbook())
+            {
+                int satır = 1;
+                IXLWorksheet sayfa = excelDosyasi.Worksheets.Add("Recete");
+                for (int i = 0; i < dataGridView1.ColumnCount; i++) sayfa.Cell(satır, i + 1).Value = dataGridView1.Columns[i].HeaderText;
+                satır++;
+                foreach (var kart in gKartiListe.liste)
+                {
+                    sayfa.Cell(satır, 1).Value = kart.id;
+                    sayfa.Cell(satır, 2).Value = kart.name;
+                    sayfa.Cell(satır, 3).Value = kart.katagori;
+                    satır++;
+                }
+                excelDosyasi.SaveAs(dosyaKaydet.FileName);
+            }
+            return true;
+        }
+        public void ExcelldenVeriAlmaFunctions()
+        {
+            OpenFileDialog dosyaSec = new OpenFileDialog();
+            dosyaSec.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
+            if (dosyaSec.ShowDialog() == DialogResult.OK)
+            {
+                string dosyaYolu = dosyaSec.FileName;
+                using (XLWorkbook excelDosyasi = new XLWorkbook(dosyaYolu))
+                {
+                    int newReceteSayisi = 0;
+                    IXLWorksheet sayfa = excelDosyasi.Worksheet(1);
+                    bool calis = true;
+                    int satir = 2;
+                    while (calis)
+                    {
+                        string hucreVeri = sayfa.Cell(satir, 1).GetString();
+                        if (hucreVeri != "") { newReceteSayisi++; satir++; }
+                        else calis = false;
+                    }
+                    satir = 2;
+                    for (int i = 0; i < newReceteSayisi; i++)
+                    {
+                        GelirKartlari kart = new GelirKartlari();
+                        kart.name = sayfa.Cell(i + satir, 2).GetString();
+                        kart.katagori = sayfa.Cell(i + satir, 3).GetString();
+                        gKartiListe.ListeyeEkle(kart);
+                        dataGridView1.Rows.Add(kart.id, kart.name, kart.katagori);
+                        cmbSelect.Items.Add(kart.id);
+                    }
+                }
+            }
+        }
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ExcelldenVeriAlmaFunctions();
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ExvelleVeriAktar();
         }
     }
 }
