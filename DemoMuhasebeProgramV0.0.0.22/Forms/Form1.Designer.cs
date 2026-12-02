@@ -40,6 +40,8 @@
             button7 = new Button();
             button6 = new Button();
             panel7 = new Panel();
+            btnCariOdemeIslemleri = new Button();
+            btnSatisIsle = new Button();
             btnGelirIsleme = new Button();
             btnPersonelGiderIsleme = new Button();
             btnGiderIsleme = new Button();
@@ -47,6 +49,8 @@
             btnFaturaIsleme = new Button();
             button5 = new Button();
             panel5 = new Panel();
+            btnStokCikis = new Button();
+            btnKasalar = new Button();
             btnGelirKartleriTanimla = new Button();
             btnGiderKartlari = new Button();
             btnReceteTanimla = new Button();
@@ -62,7 +66,7 @@
             panel6 = new Panel();
             btnKapat = new Button();
             btnYenile = new Button();
-            btnSatisIsle = new Button();
+            btnOzlukDosyaIslem = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel4.SuspendLayout();
@@ -140,7 +144,7 @@
             panel9.AutoSize = true;
             panel9.Controls.Add(button8);
             panel9.Dock = DockStyle.Top;
-            panel9.Location = new Point(10, 619);
+            panel9.Location = new Point(10, 730);
             panel9.Name = "panel9";
             panel9.Padding = new Padding(5);
             panel9.Size = new Size(230, 40);
@@ -160,7 +164,7 @@
             // button9
             // 
             button9.Dock = DockStyle.Top;
-            button9.Location = new Point(10, 584);
+            button9.Location = new Point(10, 695);
             button9.Name = "button9";
             button9.Size = new Size(230, 35);
             button9.TabIndex = 9;
@@ -173,7 +177,7 @@
             panel8.AutoSize = true;
             panel8.Controls.Add(button7);
             panel8.Dock = DockStyle.Top;
-            panel8.Location = new Point(10, 544);
+            panel8.Location = new Point(10, 655);
             panel8.Name = "panel8";
             panel8.Padding = new Padding(5);
             panel8.Size = new Size(230, 40);
@@ -194,7 +198,7 @@
             // button6
             // 
             button6.Dock = DockStyle.Top;
-            button6.Location = new Point(10, 509);
+            button6.Location = new Point(10, 620);
             button6.Name = "button6";
             button6.Size = new Size(230, 35);
             button6.TabIndex = 7;
@@ -204,6 +208,8 @@
             // 
             // panel7
             // 
+            panel7.Controls.Add(btnOzlukDosyaIslem);
+            panel7.Controls.Add(btnCariOdemeIslemleri);
             panel7.Controls.Add(btnSatisIsle);
             panel7.Controls.Add(btnGelirIsleme);
             panel7.Controls.Add(btnPersonelGiderIsleme);
@@ -211,12 +217,34 @@
             panel7.Controls.Add(btnReceteListele);
             panel7.Controls.Add(btnFaturaIsleme);
             panel7.Dock = DockStyle.Top;
-            panel7.Location = new Point(10, 300);
+            panel7.Location = new Point(10, 370);
             panel7.Name = "panel7";
             panel7.Padding = new Padding(5);
-            panel7.Size = new Size(230, 209);
+            panel7.Size = new Size(230, 250);
             panel7.TabIndex = 5;
             panel7.Visible = false;
+            // 
+            // btnCariOdemeIslemleri
+            // 
+            btnCariOdemeIslemleri.Dock = DockStyle.Top;
+            btnCariOdemeIslemleri.Location = new Point(5, 180);
+            btnCariOdemeIslemleri.Name = "btnCariOdemeIslemleri";
+            btnCariOdemeIslemleri.Size = new Size(220, 29);
+            btnCariOdemeIslemleri.TabIndex = 10;
+            btnCariOdemeIslemleri.Text = "Cair Ödeme Girişi";
+            btnCariOdemeIslemleri.UseVisualStyleBackColor = true;
+            btnCariOdemeIslemleri.Click += btnCariOdemeIslemleri_Click;
+            // 
+            // btnSatisIsle
+            // 
+            btnSatisIsle.Dock = DockStyle.Top;
+            btnSatisIsle.Location = new Point(5, 151);
+            btnSatisIsle.Name = "btnSatisIsle";
+            btnSatisIsle.Size = new Size(220, 29);
+            btnSatisIsle.TabIndex = 9;
+            btnSatisIsle.Text = "Satış İşleme";
+            btnSatisIsle.UseVisualStyleBackColor = true;
+            btnSatisIsle.Click += btnSatisIsle_Click;
             // 
             // btnGelirIsleme
             // 
@@ -276,7 +304,7 @@
             // button5
             // 
             button5.Dock = DockStyle.Top;
-            button5.Location = new Point(10, 265);
+            button5.Location = new Point(10, 335);
             button5.Name = "button5";
             button5.Size = new Size(230, 35);
             button5.TabIndex = 6;
@@ -286,6 +314,8 @@
             // 
             // panel5
             // 
+            panel5.Controls.Add(btnStokCikis);
+            panel5.Controls.Add(btnKasalar);
             panel5.Controls.Add(btnGelirKartleriTanimla);
             panel5.Controls.Add(btnGiderKartlari);
             panel5.Controls.Add(btnReceteTanimla);
@@ -297,9 +327,31 @@
             panel5.Location = new Point(10, 45);
             panel5.Name = "panel5";
             panel5.Padding = new Padding(5);
-            panel5.Size = new Size(230, 220);
+            panel5.Size = new Size(230, 290);
             panel5.TabIndex = 4;
             panel5.Visible = false;
+            // 
+            // btnStokCikis
+            // 
+            btnStokCikis.Dock = DockStyle.Top;
+            btnStokCikis.Location = new Point(5, 240);
+            btnStokCikis.Name = "btnStokCikis";
+            btnStokCikis.Size = new Size(220, 29);
+            btnStokCikis.TabIndex = 9;
+            btnStokCikis.Text = "Stok Çıkışı (Elle)";
+            btnStokCikis.UseVisualStyleBackColor = true;
+            btnStokCikis.Click += btnStokCikis_Click;
+            // 
+            // btnKasalar
+            // 
+            btnKasalar.Dock = DockStyle.Top;
+            btnKasalar.Location = new Point(5, 211);
+            btnKasalar.Name = "btnKasalar";
+            btnKasalar.Size = new Size(220, 29);
+            btnKasalar.TabIndex = 8;
+            btnKasalar.Text = "Kasalar";
+            btnKasalar.UseVisualStyleBackColor = true;
+            btnKasalar.Click += btnKasalar_Click;
             // 
             // btnGelirKartleriTanimla
             // 
@@ -463,16 +515,16 @@
             btnYenile.UseVisualStyleBackColor = true;
             btnYenile.Click += btnYenile_Click;
             // 
-            // btnSatisIsle
+            // btnOzlukDosyaIslem
             // 
-            btnSatisIsle.Dock = DockStyle.Top;
-            btnSatisIsle.Location = new Point(5, 151);
-            btnSatisIsle.Name = "btnSatisIsle";
-            btnSatisIsle.Size = new Size(220, 29);
-            btnSatisIsle.TabIndex = 9;
-            btnSatisIsle.Text = "Satış İşleme";
-            btnSatisIsle.UseVisualStyleBackColor = true;
-            btnSatisIsle.Click += btnSatisIsle_Click;
+            btnOzlukDosyaIslem.Dock = DockStyle.Top;
+            btnOzlukDosyaIslem.Location = new Point(5, 209);
+            btnOzlukDosyaIslem.Name = "btnOzlukDosyaIslem";
+            btnOzlukDosyaIslem.Size = new Size(220, 29);
+            btnOzlukDosyaIslem.TabIndex = 5;
+            btnOzlukDosyaIslem.Text = "Özlük Dosyası Veri Girişi";
+            btnOzlukDosyaIslem.UseVisualStyleBackColor = true;
+            btnOzlukDosyaIslem.Click += btnOzlukDosyaIslem_Click;
             // 
             // Form1
             // 
@@ -533,5 +585,9 @@
         private Button btnGelirKartleriTanimla;
         private Button btnGelirIsleme;
         private Button btnSatisIsle;
+        private Button btnKasalar;
+        private Button btnCariOdemeIslemleri;
+        private Button btnStokCikis;
+        private Button btnOzlukDosyaIslem;
     }
 }

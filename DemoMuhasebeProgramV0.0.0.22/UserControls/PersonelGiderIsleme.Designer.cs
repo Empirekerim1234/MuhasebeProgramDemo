@@ -35,29 +35,35 @@
             Katagori = new DataGridViewTextBoxColumn();
             Tutar = new DataGridViewTextBoxColumn();
             panel2 = new Panel();
+            panel6 = new Panel();
+            btnOk = new Button();
+            dtpTarih = new DateTimePicker();
+            cmbName = new ComboBox();
+            label4 = new Label();
+            cmbTur = new ComboBox();
+            label3 = new Label();
+            txtTutar = new TextBox();
+            label2 = new Label();
             panel5 = new Panel();
             btnKaydet = new Button();
             btnExceldenVeriAl = new Button();
-            btnOk = new Button();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            txtTutar = new TextBox();
-            cmbTur = new ComboBox();
-            cmbName = new ComboBox();
-            dtpTarih = new DateTimePicker();
             panel4 = new Panel();
             label1 = new Label();
             cmbSelected = new ComboBox();
             panel3 = new Panel();
             btnEdit = new Button();
             btnNew = new Button();
+            panel7 = new Panel();
+            label5 = new Label();
+            cmbKasaSelect = new ComboBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel2.SuspendLayout();
+            panel6.SuspendLayout();
             panel5.SuspendLayout();
             panel4.SuspendLayout();
             panel3.SuspendLayout();
+            panel7.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -111,22 +117,101 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(panel6);
             panel2.Controls.Add(panel5);
-            panel2.Controls.Add(btnOk);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(label2);
-            panel2.Controls.Add(txtTutar);
-            panel2.Controls.Add(cmbTur);
-            panel2.Controls.Add(cmbName);
-            panel2.Controls.Add(dtpTarih);
             panel2.Controls.Add(panel4);
             panel2.Controls.Add(panel3);
+            panel2.Controls.Add(panel7);
             panel2.Dock = DockStyle.Right;
             panel2.Location = new Point(1177, 0);
             panel2.Name = "panel2";
             panel2.Size = new Size(273, 563);
             panel2.TabIndex = 0;
+            // 
+            // panel6
+            // 
+            panel6.AutoSize = true;
+            panel6.Controls.Add(btnOk);
+            panel6.Controls.Add(dtpTarih);
+            panel6.Controls.Add(cmbName);
+            panel6.Controls.Add(label4);
+            panel6.Controls.Add(cmbTur);
+            panel6.Controls.Add(label3);
+            panel6.Controls.Add(txtTutar);
+            panel6.Controls.Add(label2);
+            panel6.Dock = DockStyle.Top;
+            panel6.Location = new Point(0, 133);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(273, 172);
+            panel6.TabIndex = 11;
+            // 
+            // btnOk
+            // 
+            btnOk.Location = new Point(122, 140);
+            btnOk.Name = "btnOk";
+            btnOk.Size = new Size(151, 29);
+            btnOk.TabIndex = 9;
+            btnOk.UseVisualStyleBackColor = true;
+            btnOk.Click += btnOk_Click;
+            // 
+            // dtpTarih
+            // 
+            dtpTarih.Location = new Point(23, 6);
+            dtpTarih.Name = "dtpTarih";
+            dtpTarih.Size = new Size(250, 27);
+            dtpTarih.TabIndex = 2;
+            dtpTarih.ValueChanged += dtpTarih_ValueChanged;
+            // 
+            // cmbName
+            // 
+            cmbName.FormattingEnabled = true;
+            cmbName.Location = new Point(122, 39);
+            cmbName.Name = "cmbName";
+            cmbName.Size = new Size(151, 28);
+            cmbName.TabIndex = 3;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(70, 110);
+            label4.Name = "label4";
+            label4.Size = new Size(46, 20);
+            label4.TabIndex = 8;
+            label4.Text = "Tutar:";
+            // 
+            // cmbTur
+            // 
+            cmbTur.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTur.FormattingEnabled = true;
+            cmbTur.Location = new Point(122, 73);
+            cmbTur.Name = "cmbTur";
+            cmbTur.Size = new Size(151, 28);
+            cmbTur.TabIndex = 4;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(22, 76);
+            label3.Name = "label3";
+            label3.Size = new Size(94, 20);
+            label3.TabIndex = 7;
+            label3.Text = "Ödeme Türü:";
+            // 
+            // txtTutar
+            // 
+            txtTutar.Location = new Point(122, 107);
+            txtTutar.Name = "txtTutar";
+            txtTutar.Size = new Size(151, 27);
+            txtTutar.TabIndex = 5;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(22, 42);
+            label2.Name = "label2";
+            label2.Size = new Size(94, 20);
+            label2.TabIndex = 6;
+            label2.Text = "Personel Adı:";
             // 
             // panel5
             // 
@@ -148,6 +233,7 @@
             btnKaydet.TabIndex = 0;
             btnKaydet.Text = "Kaydet";
             btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.Click += btnKaydet_Click;
             // 
             // btnExceldenVeriAl
             // 
@@ -158,74 +244,7 @@
             btnExceldenVeriAl.TabIndex = 1;
             btnExceldenVeriAl.Text = "Excellden Veri Al";
             btnExceldenVeriAl.UseVisualStyleBackColor = true;
-            // 
-            // btnOk
-            // 
-            btnOk.Location = new Point(119, 237);
-            btnOk.Name = "btnOk";
-            btnOk.Size = new Size(151, 29);
-            btnOk.TabIndex = 9;
-            btnOk.UseVisualStyleBackColor = true;
-            btnOk.Click += btnOk_Click;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(67, 207);
-            label4.Name = "label4";
-            label4.Size = new Size(46, 20);
-            label4.TabIndex = 8;
-            label4.Text = "Tutar:";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(19, 173);
-            label3.Name = "label3";
-            label3.Size = new Size(94, 20);
-            label3.TabIndex = 7;
-            label3.Text = "Ödeme Türü:";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(19, 139);
-            label2.Name = "label2";
-            label2.Size = new Size(94, 20);
-            label2.TabIndex = 6;
-            label2.Text = "Personel Adı:";
-            // 
-            // txtTutar
-            // 
-            txtTutar.Location = new Point(119, 204);
-            txtTutar.Name = "txtTutar";
-            txtTutar.Size = new Size(151, 27);
-            txtTutar.TabIndex = 5;
-            // 
-            // cmbTur
-            // 
-            cmbTur.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTur.FormattingEnabled = true;
-            cmbTur.Location = new Point(119, 170);
-            cmbTur.Name = "cmbTur";
-            cmbTur.Size = new Size(151, 28);
-            cmbTur.TabIndex = 4;
-            // 
-            // cmbName
-            // 
-            cmbName.FormattingEnabled = true;
-            cmbName.Location = new Point(119, 136);
-            cmbName.Name = "cmbName";
-            cmbName.Size = new Size(151, 28);
-            cmbName.TabIndex = 3;
-            // 
-            // dtpTarih
-            // 
-            dtpTarih.Location = new Point(20, 103);
-            dtpTarih.Name = "dtpTarih";
-            dtpTarih.Size = new Size(250, 27);
-            dtpTarih.TabIndex = 2;
-            dtpTarih.ValueChanged += dtpTarih_ValueChanged;
+            btnExceldenVeriAl.Click += btnExceldenVeriAl_Click;
             // 
             // panel4
             // 
@@ -233,7 +252,7 @@
             panel4.Controls.Add(label1);
             panel4.Controls.Add(cmbSelected);
             panel4.Dock = DockStyle.Top;
-            panel4.Location = new Point(0, 60);
+            panel4.Location = new Point(0, 96);
             panel4.Name = "panel4";
             panel4.Size = new Size(273, 37);
             panel4.TabIndex = 1;
@@ -261,7 +280,7 @@
             panel3.Controls.Add(btnEdit);
             panel3.Controls.Add(btnNew);
             panel3.Dock = DockStyle.Top;
-            panel3.Location = new Point(0, 0);
+            panel3.Location = new Point(0, 36);
             panel3.Name = "panel3";
             panel3.Size = new Size(273, 60);
             panel3.TabIndex = 0;
@@ -288,6 +307,34 @@
             btnNew.UseVisualStyleBackColor = true;
             btnNew.Click += btnNew_Click;
             // 
+            // panel7
+            // 
+            panel7.Controls.Add(label5);
+            panel7.Controls.Add(cmbKasaSelect);
+            panel7.Dock = DockStyle.Top;
+            panel7.Location = new Point(0, 0);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(273, 36);
+            panel7.TabIndex = 12;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(34, 6);
+            label5.Name = "label5";
+            label5.Size = new Size(79, 20);
+            label5.TabIndex = 1;
+            label5.Text = "Seçili Kasa";
+            // 
+            // cmbKasaSelect
+            // 
+            cmbKasaSelect.FormattingEnabled = true;
+            cmbKasaSelect.Location = new Point(119, 3);
+            cmbKasaSelect.Name = "cmbKasaSelect";
+            cmbKasaSelect.Size = new Size(151, 28);
+            cmbKasaSelect.TabIndex = 0;
+            cmbKasaSelect.SelectedIndexChanged += cmbKasaSelect_SelectedIndexChanged;
+            // 
             // PersonelGiderIsleme
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -299,10 +346,14 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            panel6.ResumeLayout(false);
+            panel6.PerformLayout();
             panel5.ResumeLayout(false);
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
             panel3.ResumeLayout(false);
+            panel7.ResumeLayout(false);
+            panel7.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -332,5 +383,9 @@
         private Button btnKaydet;
         private Button btnExceldenVeriAl;
         private Button btnOk;
+        private Panel panel7;
+        private Panel panel6;
+        private Label label5;
+        private ComboBox cmbKasaSelect;
     }
 }

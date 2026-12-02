@@ -11,19 +11,43 @@ using System.Windows.Forms;
 
 namespace DemoMuhasebeProgram.UserControls
 {
-    public partial class SatisIsleme : UserControl
+    public partial class SatisIslemleri : UserControl
     {
+        private ExcellOlusturucu excell;
         private SatisListe satisListe;
         private SatisUrunListe satisKartlari;
+        private Kasalar kasaListe;
+        private Kasa kasa;
         private TarihselSatisListe tarihselSatisListe = new TarihselSatisListe();
         enum Mod
         {
-            bos, yeni, secimVar, SecimYok
+            bos, yeni, secimVar, SecimYok,kasaSecimiYok
         }
         private void ModAyar(Mod mod)
         {
             switch (mod)
             {
+                case Mod.kasaSecimiYok:
+                    panel4.Visible = false;
+                    cmbSelected.Enabled = false;
+                    cmbSelected.SelectedIndex = -1;
+                    cmbSelected.Text = "";
+                    cmbKatagori.Enabled = false;
+                    cmbKatagori.SelectedIndex = -1;
+                    cmbKatagori.Text = "";
+                    cmbTur.Enabled = false;
+                    cmbTur.SelectedIndex = -1;
+                    cmbTur.Text = "";
+                    txtAdet.Enabled = false;
+                    txtAdet.Text = "";
+                    btnOk.Enabled = false;
+                    btnOk.Text = "";
+                    button1.Enabled = false;
+                    button2.Enabled = false;
+                    btnEdit.Enabled = false;
+                    btnNew.Enabled = false;
+                    dtpTarih.Enabled = false;
+                    break;
                 case Mod.bos:
                     panel4.Visible = false;
                     cmbSelected.Enabled = false;
@@ -39,6 +63,11 @@ namespace DemoMuhasebeProgram.UserControls
                     txtAdet.Text = "";
                     btnOk.Enabled = false;
                     btnOk.Text = "";
+                    button1.Enabled = true;
+                    button2.Enabled = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.yeni:
                     panel4.Visible = false;
@@ -55,6 +84,11 @@ namespace DemoMuhasebeProgram.UserControls
                     txtAdet.Text = "";
                     btnOk.Enabled = true;
                     btnOk.Text = "Ekle";
+                    button1.Enabled = true;
+                    button2.Enabled = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.SecimYok:
                     panel4.Visible = true;
@@ -71,6 +105,11 @@ namespace DemoMuhasebeProgram.UserControls
                     txtAdet.Text = "";
                     btnOk.Enabled = false;
                     btnOk.Text = "Güncelle";
+                    button1.Enabled = true;
+                    button2.Enabled = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.secimVar:
                     panel4.Visible = true;
@@ -87,6 +126,11 @@ namespace DemoMuhasebeProgram.UserControls
                         cmbTur.Text = kart.name;
                         txtAdet.Text = kart.adet.ToString();
                     }
+                    button1.Enabled = true;
+                    button2.Enabled = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
             }
         }
@@ -94,29 +138,46 @@ namespace DemoMuhasebeProgram.UserControls
         {
             dataGridView1.Rows.Clear();
             cmbSelected.Items.Clear();
-            var kart = satisListe.liste.Find(kart => kart.tarih.Date == dtpTarih.Value.Date);
-            if (kart == null)
+            if (cmbKasaSelecked.SelectedIndex != -1)
             {
-                tarihselSatisListe = new TarihselSatisListe();
-                tarihselSatisListe.tarih = dtpTarih.Value.Date;
-            }
-            else if (kart != null)
-            {
-                tarihselSatisListe = kart;
-                foreach (var satir in kart.liste)
+                var kart = satisListe.liste.Find(kart => kart.tarih.Date == dtpTarih.Value.Date);
+                if (kart == null)
                 {
-                    dataGridView1.Rows.Add(satir.id, satir.katagori, satir.name, satir.adet);
-                    cmbSelected.Items.Add(satir.id);
+                    tarihselSatisListe = new TarihselSatisListe();
+                    tarihselSatisListe.tarih = dtpTarih.Value.Date;
+                }
+                else if (kart != null)
+                {
+                    tarihselSatisListe = kart;
+                    foreach (var satir in kart.liste)
+                    {
+                        dataGridView1.Rows.Add(satir.id, satir.katagori, satir.name, satir.adet);
+                        cmbSelected.Items.Add(satir.id);
+                    }
                 }
             }
         }
-        public SatisIsleme(SatisListe lsatis, SatisUrunListe skart)
+        private void YeniKayitEklar(string katagori, string name, string adet)
+        {
+            SatisSatiri ySatir = new SatisSatiri();
+            if (decimal.TryParse(adet, out decimal a))
+                ySatir.adet = a;
+            ySatir.katagori = katagori;
+            ySatir.name = name;
+            tarihselSatisListe.Ekle(ySatir);
+            dataGridView1.Rows.Add(ySatir.id, ySatir.katagori, ySatir.name, ySatir.adet);
+            cmbSelected.Items.Add(ySatir.id);
+        }
+        public SatisIslemleri(Kasalar lKasa, SatisUrunListe skart)
         {
             InitializeComponent();
             satisKartlari = skart;
-            satisListe = lsatis;
-            ModAyar(Mod.bos);
+            kasaListe = lKasa;
+            excell = new ExcellOlusturucu();
+            ModAyar(Mod.kasaSecimiYok);
             HashSet<string> katagoriListe = new HashSet<string>();
+            foreach (var kart in kasaListe.liste)
+                cmbKasaSelecked.Items.Add(kart.name);
             foreach (var kart in satisKartlari.satisUruns)
                 katagoriListe.Add(kart.katagori);
             foreach (var kart in katagoriListe)
@@ -131,7 +192,6 @@ namespace DemoMuhasebeProgram.UserControls
         {
             ModAyar(Mod.yeni);
         }
-
         private void cmbSelected_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbSelected.SelectedIndex != -1)
@@ -147,13 +207,10 @@ namespace DemoMuhasebeProgram.UserControls
             if (btnOk.Text == "Ekle")
             {
                 SatisSatiri yeniSatir = new SatisSatiri();
-                yeniSatir.name = cmbTur.Text;
-                yeniSatir.katagori = cmbKatagori.Text;
-                if (decimal.TryParse(txtAdet.Text, out decimal a))
-                    yeniSatir.adet = a;
-                tarihselSatisListe.Ekle(yeniSatir);
-                dataGridView1.Rows.Add(yeniSatir.id, yeniSatir.katagori, yeniSatir.name, yeniSatir.adet);
-                cmbSelected.Items.Add(yeniSatir.id);
+                string name = cmbTur.Text;
+                string katagori = cmbKatagori.Text;
+                string adet = txtAdet.Text;
+                YeniKayitEklar(katagori,name,adet);
             }
             else if (btnOk.Text == "Güncelle")
             {
@@ -165,80 +222,6 @@ namespace DemoMuhasebeProgram.UserControls
                     if (decimal.TryParse(txtAdet.Text, out decimal a))
                         kart.adet = a;
                     dataGridView1.Rows[kart.id].SetValues(kart.id, kart.katagori, kart.name, kart.adet);
-
-                }
-            }
-        }
-        public bool ExvelleReceteVeriAktar()
-        {
-            string stdBas = "Satis";
-            DateTime tarih = dtpTarih.Value.Date;
-            string stringTarih = tarih.ToString("dd MMMM yyyy");
-            string stdSon = ".xlsx";
-            SaveFileDialog dosyaKaydet = new SaveFileDialog();
-            string FileName = stdBas + "-" + stringTarih + stdSon;
-            dosyaKaydet.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
-            dosyaKaydet.FileName = FileName;
-            if (dosyaKaydet.ShowDialog() != DialogResult.OK) return false;
-            using (XLWorkbook excelDosyasi = new XLWorkbook())
-            {
-                int satır = 1;
-                IXLWorksheet sayfa = excelDosyasi.Worksheets.Add("Recete");
-                sayfa.Cell(satır, 1).Value = "Tarih: ";
-                sayfa.Cell(satır, 2).Value = tarih;
-                satır++;
-                for (int i = 0; i < dataGridView1.ColumnCount; i++) sayfa.Cell(satır, i + 1).Value = dataGridView1.Columns[i].HeaderText;
-                satır++;
-                foreach (var kart in tarihselSatisListe.liste)
-                {
-                    sayfa.Cell(satır, 1).Value = kart.id;
-                    sayfa.Cell(satır, 2).Value = kart.katagori;
-                    sayfa.Cell(satır, 3).Value = kart.name;
-                    sayfa.Cell(satır, 4).Value = kart.adet;
-                    satır++;
-                }
-                excelDosyasi.SaveAs(dosyaKaydet.FileName);
-                var satis = satisListe.liste.Find(satis => satis.tarih.Date == dtpTarih.Value.Date);
-                if (satis == null)
-                {
-                    satis = tarihselSatisListe;
-                    satis.tarih = tarih;
-                    satisListe.Ekle(satis);
-                }
-            }
-            return true;
-        }
-        public void ExcelldenVeriAlmaFunctions()
-        {
-            OpenFileDialog dosyaSec = new OpenFileDialog();
-            dosyaSec.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
-            if (dosyaSec.ShowDialog() == DialogResult.OK)
-            {
-                string dosyaYolu = dosyaSec.FileName;
-                using (XLWorkbook excelDosyasi = new XLWorkbook(dosyaYolu))
-                {
-                    int newReceteSayisi = 0;
-                    IXLWorksheet sayfa = excelDosyasi.Worksheet(1);
-                    bool calis = true;
-                    int satir = 3;
-                    while (calis)
-                    {
-                        string hucreVeri = sayfa.Cell(satir, 1).GetString();
-                        if (hucreVeri != "") { newReceteSayisi++; satir++; }
-                        else calis = false;
-                    }
-                    satir = 3;
-                    for (int i = 0; i < newReceteSayisi; i++)
-                    {
-                        SatisSatiri SatisSatiri = new SatisSatiri();
-                        SatisSatiri.katagori = sayfa.Cell(i + satir, 2).GetString();
-                        if (decimal.TryParse(sayfa.Cell(i + satir, 4).GetString(), out decimal a))
-                            SatisSatiri.adet = a;
-                        SatisSatiri.name = sayfa.Cell(i + satir, 3).GetString();
-                        tarihselSatisListe.Ekle(SatisSatiri);
-                        dataGridView1.Rows.Add(SatisSatiri.id, SatisSatiri.katagori, SatisSatiri.name, SatisSatiri.adet);
-                        cmbSelected.Items.Add(SatisSatiri.id);
-                    }
                 }
             }
         }
@@ -246,7 +229,6 @@ namespace DemoMuhasebeProgram.UserControls
         {
 
         }
-
         private void cmbKatagori_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmbTur.Items.Clear();
@@ -261,11 +243,40 @@ namespace DemoMuhasebeProgram.UserControls
         }
         private void button2_Click(object sender, EventArgs e)
         {
-            ExvelleReceteVeriAktar();
+            if (excell.TabloAktar("SatışListesi", dataGridView1, dtpTarih.Value.Date, kasa.name, 1))
+            {
+                var kart = satisListe.liste.Find(x => x.tarih.Date == dtpTarih.Value.Date);
+                if (kart == null)
+                    satisListe.Ekle(tarihselSatisListe);
+            }
         }
         private void button1_Click(object sender, EventArgs e)
         {
-            ExcelldenVeriAlmaFunctions();
+            List<List<string>> okunanVeriler = excell.TabloOkuyucu(dataGridView1,1);
+            foreach (var okunanSatir in okunanVeriler)
+            {
+                string katagori = okunanSatir[1];
+                string name = okunanSatir[2];
+                string adet = okunanSatir[3];
+                YeniKayitEklar(katagori,name,adet);
+            }
+        }
+        private void cmbKasaSelecked_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var kasa = kasaListe.liste.Find(kasa=>kasa.name == cmbKasaSelecked.Text);
+            if (kasa != null)
+            {
+                this.kasa = kasa;
+                satisListe = kasa.satisListe;
+                ModAyar(Mod.bos);
+                dtpTarih_ValueChanged(sender, e);
+            }
+            else
+            {
+                ModAyar(Mod.kasaSecimiYok);
+                dvgDoldur();
+            }
+            
         }
     }
 }

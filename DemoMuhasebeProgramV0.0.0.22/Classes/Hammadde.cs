@@ -4,10 +4,22 @@ using System.Text;
 
 namespace DemoMuhasebeProgram.Classes
 {
+    public enum stokHareketTur
+    { 
+        giris,cikis
+    }
+    public class stokHareket
+    {
+        public int id = -1;
+        public stokHareketTur tur;
+        public DateTime tarih;
+        public decimal miktar;
+    }
     public class Hammadde
     {
         public string name;
         public int kod;
+        public List<stokHareket> hareketListe = new List<stokHareket>();
         public string anaKatagori;
         public string altKatagori = "bos";
         public Hammadde(string txtName, string txtKatagori)
@@ -16,6 +28,15 @@ namespace DemoMuhasebeProgram.Classes
             anaKatagori = txtKatagori;
         }
         public int degiskenSayisi = 4;
+        public void StokHareketEkle(stokHareketTur tur,DateTime tarih,decimal miktar)
+        {
+           stokHareket yStokHareket = new stokHareket();
+            yStokHareket.id = hareketListe.Count;
+            yStokHareket.tur = tur;
+            yStokHareket.tarih = tarih;
+            yStokHareket.miktar = miktar;
+            hareketListe.Add(yStokHareket);
+        }
     }
     public class HammaddeList
     {

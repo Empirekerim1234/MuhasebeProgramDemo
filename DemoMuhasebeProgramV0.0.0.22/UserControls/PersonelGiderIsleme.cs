@@ -14,18 +14,40 @@ namespace DemoMuhasebeProgram.UserControls
 {
     public partial class PersonelGiderIsleme : UserControl
     {
+        ExcellOlusturucu excell;
         PersonelListe personelListe;
         PersonelGiderSatirii PGsatiri;
         TarihBazlıPersonelGider TarihBPG;
         PersonelGiderListesi pgList;
+        Kasalar kasaListesi;
+        Kasa kasa = new Kasa();
         enum Mod
         {
-            bos, yeni, secimYok, secimVar
+            bos, yeni, secimYok, secimVar, seçiliKasaYok
         }
         private void ModAyar(Mod mod)
         {
             switch (mod)
             {
+                case Mod.seçiliKasaYok:
+                    cmbName.Enabled = false;
+                    cmbName.SelectedIndex = -1;
+                    cmbName.Text = "";
+                    cmbSelected.Enabled = false;
+                    cmbSelected.SelectedIndex = -1;
+                    cmbSelected.Text = "";
+                    cmbTur.Enabled = false;
+                    cmbTur.SelectedIndex = -1;
+                    cmbTur.Text = "";
+                    btnOk.Enabled = false;
+                    btnOk.Text = "";
+                    panel4.Visible = false;
+                    btnEdit.Enabled = false;
+                    btnNew.Enabled = false;
+                    btnExceldenVeriAl.Enabled = false;
+                    btnKaydet.Enabled = false;
+                    dtpTarih.Enabled = false;
+                    break;
                 case Mod.bos:
                     cmbName.Enabled = false;
                     cmbName.SelectedIndex = -1;
@@ -39,6 +61,11 @@ namespace DemoMuhasebeProgram.UserControls
                     btnOk.Enabled = false;
                     btnOk.Text = "";
                     panel4.Visible = false;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    btnExceldenVeriAl.Enabled = true;
+                    btnKaydet.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.yeni:
                     cmbName.Enabled = true;
@@ -53,6 +80,11 @@ namespace DemoMuhasebeProgram.UserControls
                     btnOk.Enabled = true;
                     btnOk.Text = "Ekle";
                     panel4.Visible = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    btnExceldenVeriAl.Enabled = true;
+                    btnKaydet.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.secimYok:
                     cmbName.Enabled = false;
@@ -67,6 +99,11 @@ namespace DemoMuhasebeProgram.UserControls
                     btnOk.Enabled = false;
                     btnOk.Text = "Güncelle";
                     panel4.Visible = true;
+                    btnEdit.Enabled = true;
+                    btnNew.Enabled = true;
+                    btnExceldenVeriAl.Enabled = true;
+                    btnKaydet.Enabled = true;
+                    dtpTarih.Enabled = true;
                     break;
                 case Mod.secimVar:
                     var satiri = TarihBPG.satirs.Find(kart => kart.id.ToString() == cmbSelected.Text);
@@ -94,23 +131,35 @@ namespace DemoMuhasebeProgram.UserControls
         {
             dataGridView1.Rows.Clear();
             cmbSelected.Items.Clear();
-            foreach (var kart in TarihBPG.satirs)
+            if (cmbKasaSelect.SelectedIndex != -1)
             {
-                dataGridView1.Rows.Add(kart.id, kart.PersonelName, kart.Tur, kart.fiyat);
-                cmbSelected.Items.Add(kart.id);
+                foreach (var kart in TarihBPG.satirs)
+                {
+                    dataGridView1.Rows.Add(kart.id, kart.PersonelName, kart.Tur, kart.fiyat);
+                    cmbSelected.Items.Add(kart.id);
+                }
             }
         }
-        public PersonelGiderIsleme(PersonelListe lPersonel, PersonelGiderListesi lpGider)
+        private void YeniPersonelGiderEkle(string name, string tur, string fiyat)
+        {
+            PersonelGiderSatirii ySatir = new PersonelGiderSatirii();
+            if (decimal.TryParse(fiyat, out decimal t))
+                ySatir.fiyat = t;
+            ySatir.PersonelName = name;
+            ySatir.Tur = tur;
+            TarihBPG.SatirEkle(ySatir);
+            dataGridView1.Rows.Add(ySatir.id, ySatir.PersonelName, ySatir.Tur, ySatir.fiyat);
+            cmbSelected.Items.Add(ySatir.id);
+        }
+        public PersonelGiderIsleme(PersonelListe lPersonel, Kasalar lKasa)
         {
             InitializeComponent();
             personelListe = lPersonel;
-            pgList = lpGider;
-            ModAyar(Mod.bos);
-            var tpGider = pgList.liste.Find(kart => kart.tarih.Date == dtpTarih.Value.Date);
-            if (tpGider != null)
-                TarihBPG = tpGider;
-            else
-                TarihBPG = new TarihBazlıPersonelGider();
+            kasaListesi = lKasa;
+            excell = new ExcellOlusturucu();
+            ModAyar(Mod.seçiliKasaYok);
+            foreach (var kasa in kasaListesi.liste)
+                cmbKasaSelect.Items.Add(kasa.name);
             foreach (var kart in personelListe.personels)
                 cmbName.Items.Add(kart.name);
             Doldur();
@@ -126,20 +175,17 @@ namespace DemoMuhasebeProgram.UserControls
         }
         private void cmbSelected_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ModAyar(Mod.secimVar);
+            if(cmbSelected.SelectedIndex != -1)
+                ModAyar(Mod.secimVar);
         }
         private void btnOk_Click(object sender, EventArgs e)
         {
             if (btnOk.Text == "Ekle")
             {
-                PersonelGiderSatirii yeniSatir = new PersonelGiderSatirii();
-                yeniSatir.PersonelName = cmbName.Text;
-                yeniSatir.Tur = cmbTur.Text;
-                if (decimal.TryParse(txtTutar.Text, out decimal t))
-                    yeniSatir.fiyat = t;
-                TarihBPG.SatirEkle(yeniSatir);
-                dataGridView1.Rows.Add(yeniSatir.id, yeniSatir.PersonelName, yeniSatir.Tur, yeniSatir.fiyat);
-                cmbSelected.Items.Add(yeniSatir.id);
+                string name = cmbName.Text;
+                string tur = cmbTur.Text;
+                string tutar = txtTutar.Text;
+                YeniPersonelGiderEkle(name,tur,tutar);
             }
             else if (btnOk.Text == "Güncelle")
             {
@@ -167,73 +213,49 @@ namespace DemoMuhasebeProgram.UserControls
             }
             Doldur();
         }
-        public bool ExvelleVeriAktar()
+        private void cmbKasaSelect_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string stdBas = "PersonelGideri";
-            DateTime tarih = dtpTarih.Value.Date;
-            string stringtarih = tarih.ToString("dd-MMMM-yyyy");
-            string stdSon = ".xlsx";
-            SaveFileDialog dosyaKaydet = new SaveFileDialog();
-            string FileName = stdBas + "-" + stringtarih + "-" + stdSon;
-            dosyaKaydet.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
-            dosyaKaydet.FileName = FileName;
-            if (dosyaKaydet.ShowDialog() != DialogResult.OK) return false;
-            TarihBPG.tarih = tarih;
-            using (XLWorkbook excelDosyasi = new XLWorkbook())
+            if (cmbKasaSelect.SelectedIndex != -1)
             {
-                int satır = 1;
-                IXLWorksheet sayfa = excelDosyasi.Worksheets.Add("Recete");
-                sayfa.Cell(satır, 1).Value = "Tarih: ";
-                sayfa.Cell(satır, 2).Value = stringtarih;
-                satır++;
-                for (int i = 0; i < dataGridView1.ColumnCount; i++) sayfa.Cell(satır, i + 1).Value = dataGridView1.Columns[i].HeaderText;
-                satır++;
-                foreach (var kart in TarihBPG.satirs)
+                kasa = kasaListesi.liste.Find(kasa => kasa.name == cmbKasaSelect.Text);
+                if (kasa != null)
                 {
-                    sayfa.Cell(satır, 1).Value = kart.id;
-                    sayfa.Cell(satır, 2).Value = kart.PersonelName;
-                    sayfa.Cell(satır, 3).Value = kart.Tur;
-                    sayfa.Cell(satır, 4).Value = kart.fiyat;
-                    satır++;
+                    pgList = kasa.personelgiderlistesi;
+                    var tpGider = pgList.liste.Find(kart => kart.tarih.Date == dtpTarih.Value.Date);
+                    if (tpGider != null)
+                        TarihBPG = tpGider;
+                    else
+                        TarihBPG = new TarihBazlıPersonelGider();
+                    ModAyar(Mod.bos);
+                    Doldur();
                 }
-                excelDosyasi.SaveAs(dosyaKaydet.FileName);
-                pgList.PersonelGiderListesineEkle(TarihBPG);
-                ModAyar(Mod.bos);
+                else {
+                    ModAyar(Mod.seçiliKasaYok);
+                    Doldur();
+                } 
             }
-            return true;
         }
-        public void ExcelldenVeriAlmaFunctions()
+        private void btnKaydet_Click(object sender, EventArgs e)
         {
-            OpenFileDialog dosyaSec = new OpenFileDialog();
-            dosyaSec.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
-            if (dosyaSec.ShowDialog() == DialogResult.OK)
+            if (excell.TabloAktar("PersonelGider", dataGridView1,dtpTarih.Value.Date, kasa.name, 1))
             {
-                string dosyaYolu = dosyaSec.FileName;
-                using (XLWorkbook excelDosyasi = new XLWorkbook(dosyaYolu))
+                var kart = pgList.liste.Find(x => x.tarih.Date == dtpTarih.Value.Date);
+                if (kart == null)
                 {
-                    int newPersonelGiderSatiri = 0;
-                    IXLWorksheet sayfa = excelDosyasi.Worksheet(1);
-                    bool calis = true;
-                    int satir = 3;
-                    while (calis)
-                    {
-                        string hucreVeri = sayfa.Cell(satir, 1).GetString();
-                        if (hucreVeri != "") { newPersonelGiderSatiri++; satir++; }
-                        else calis = false;
-                    }
-                    satir = 3;
-                    for (int i = 0; i < newPersonelGiderSatiri; i++)
-                    {
-                        PersonelGiderSatirii Psatir = new PersonelGiderSatirii();
-                        Psatir.PersonelName = sayfa.Cell(i + satir, 2).GetString();
-                        Psatir.Tur = sayfa.Cell(i + satir, 3).GetString();
-                        if(decimal.TryParse(sayfa.Cell(i + satir, 4).GetString(),out decimal t))
-                            Psatir.fiyat = t;
-                        TarihBPG.SatirEkle(Psatir);
-                        dataGridView1.Rows.Add(Psatir.id,Psatir.PersonelName,Psatir.Tur,Psatir.fiyat);
-                        cmbSelected.Items.Add(Psatir.id);
-                    }
+                    TarihBPG.tarih = dtpTarih.Value.Date;
+                    pgList.PersonelGiderListesineEkle(TarihBPG);
                 }
+            }
+        }
+        private void btnExceldenVeriAl_Click(object sender, EventArgs e)
+        {
+            List<List<string>> okunanVeriler = excell.TabloOkuyucu(dataGridView1,1);
+            foreach (var okunanSatir in okunanVeriler)
+            {
+                string name= okunanSatir[1];
+                string tur = okunanSatir[2];
+                string tutar = okunanSatir[3];
+                YeniPersonelGiderEkle(name,tur,tutar);
             }
         }
     }

@@ -52,9 +52,12 @@
             label1 = new Label();
             cmbName = new ComboBox();
             panel2 = new Panel();
+            cmbKasaSecim = new ComboBox();
+            label5 = new Label();
             panel4 = new Panel();
             btnNewGiris = new Button();
             btnDuzenle = new Button();
+            panel7 = new Panel();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel3.SuspendLayout();
@@ -62,6 +65,7 @@
             panel5.SuspendLayout();
             panel2.SuspendLayout();
             panel4.SuspendLayout();
+            panel7.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -130,16 +134,9 @@
             // 
             // panel3
             // 
+            panel3.Controls.Add(panel7);
             panel3.Controls.Add(panel6);
             panel3.Controls.Add(panel5);
-            panel3.Controls.Add(btnOk);
-            panel3.Controls.Add(label4);
-            panel3.Controls.Add(textBox2);
-            panel3.Controls.Add(label3);
-            panel3.Controls.Add(textBox1);
-            panel3.Controls.Add(dtpTarih);
-            panel3.Controls.Add(label1);
-            panel3.Controls.Add(cmbName);
             panel3.Dock = DockStyle.Right;
             panel3.Location = new Point(1053, 84);
             panel3.Name = "panel3";
@@ -148,19 +145,21 @@
             // 
             // panel6
             // 
+            panel6.AutoSize = true;
             panel6.Controls.Add(button2);
             panel6.Controls.Add(button1);
             panel6.Dock = DockStyle.Bottom;
-            panel6.Location = new Point(0, 357);
+            panel6.Location = new Point(0, 447);
             panel6.Name = "panel6";
-            panel6.Size = new Size(276, 148);
+            panel6.Size = new Size(276, 58);
             panel6.TabIndex = 17;
             // 
             // button2
             // 
-            button2.Location = new Point(85, 81);
+            button2.Dock = DockStyle.Bottom;
+            button2.Location = new Point(0, 0);
             button2.Name = "button2";
-            button2.Size = new Size(94, 29);
+            button2.Size = new Size(276, 29);
             button2.TabIndex = 1;
             button2.Text = "Kaydet";
             button2.UseVisualStyleBackColor = true;
@@ -168,9 +167,10 @@
             // 
             // button1
             // 
-            button1.Location = new Point(85, 116);
+            button1.Dock = DockStyle.Bottom;
+            button1.Location = new Point(0, 29);
             button1.Name = "button1";
-            button1.Size = new Size(149, 29);
+            button1.Size = new Size(276, 29);
             button1.TabIndex = 0;
             button1.Text = "Excellden Vari Al";
             button1.UseVisualStyleBackColor = true;
@@ -207,7 +207,7 @@
             // 
             // btnOk
             // 
-            btnOk.Location = new Point(122, 220);
+            btnOk.Location = new Point(122, 180);
             btnOk.Name = "btnOk";
             btnOk.Size = new Size(151, 29);
             btnOk.TabIndex = 15;
@@ -218,7 +218,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(43, 146);
+            label4.Location = new Point(43, 106);
             label4.Name = "label4";
             label4.Size = new Size(73, 20);
             label4.TabIndex = 14;
@@ -226,7 +226,7 @@
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(122, 143);
+            textBox2.Location = new Point(122, 103);
             textBox2.Multiline = true;
             textBox2.Name = "textBox2";
             textBox2.ScrollBars = ScrollBars.Vertical;
@@ -236,7 +236,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(70, 113);
+            label3.Location = new Point(70, 73);
             label3.Name = "label3";
             label3.Size = new Size(46, 20);
             label3.TabIndex = 12;
@@ -244,14 +244,14 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(122, 110);
+            textBox1.Location = new Point(122, 70);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(151, 27);
             textBox1.TabIndex = 11;
             // 
             // dtpTarih
             // 
-            dtpTarih.Location = new Point(23, 43);
+            dtpTarih.Location = new Point(23, 3);
             dtpTarih.Name = "dtpTarih";
             dtpTarih.Size = new Size(250, 27);
             dtpTarih.TabIndex = 4;
@@ -260,7 +260,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(44, 79);
+            label1.Location = new Point(44, 39);
             label1.Name = "label1";
             label1.Size = new Size(72, 20);
             label1.TabIndex = 9;
@@ -269,19 +269,40 @@
             // cmbName
             // 
             cmbName.FormattingEnabled = true;
-            cmbName.Location = new Point(122, 76);
+            cmbName.Location = new Point(122, 36);
             cmbName.Name = "cmbName";
             cmbName.Size = new Size(151, 28);
             cmbName.TabIndex = 7;
             // 
             // panel2
             // 
+            panel2.Controls.Add(cmbKasaSecim);
+            panel2.Controls.Add(label5);
             panel2.Controls.Add(panel4);
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(0, 0);
             panel2.Name = "panel2";
             panel2.Size = new Size(1329, 84);
             panel2.TabIndex = 0;
+            // 
+            // cmbKasaSecim
+            // 
+            cmbKasaSecim.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbKasaSecim.FormattingEnabled = true;
+            cmbKasaSecim.Location = new Point(49, 8);
+            cmbKasaSecim.Name = "cmbKasaSecim";
+            cmbKasaSecim.Size = new Size(151, 28);
+            cmbKasaSecim.TabIndex = 18;
+            cmbKasaSecim.SelectedIndexChanged += cmbKasaSecim_SelectedIndexChanged;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(3, 11);
+            label5.Name = "label5";
+            label5.Size = new Size(40, 20);
+            label5.TabIndex = 19;
+            label5.Text = "Kasa";
             // 
             // panel4
             // 
@@ -315,6 +336,23 @@
             btnDuzenle.UseVisualStyleBackColor = true;
             btnDuzenle.Click += btnDuzenle_Click;
             // 
+            // panel7
+            // 
+            panel7.AutoSize = true;
+            panel7.Controls.Add(dtpTarih);
+            panel7.Controls.Add(cmbName);
+            panel7.Controls.Add(label1);
+            panel7.Controls.Add(btnOk);
+            panel7.Controls.Add(textBox1);
+            panel7.Controls.Add(label4);
+            panel7.Controls.Add(label3);
+            panel7.Controls.Add(textBox2);
+            panel7.Dock = DockStyle.Top;
+            panel7.Location = new Point(0, 37);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(276, 212);
+            panel7.TabIndex = 18;
+            // 
             // GiderIsleme
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -330,7 +368,10 @@
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
             panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             panel4.ResumeLayout(false);
+            panel7.ResumeLayout(false);
+            panel7.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -363,5 +404,8 @@
         private Panel panel6;
         private Button button2;
         private Button button1;
+        private ComboBox cmbKasaSecim;
+        private Label label5;
+        private Panel panel7;
     }
 }
